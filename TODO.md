@@ -1,5 +1,10 @@
 # Sam's Cactus Garden TODO
 
+
+## GA4 client-error events
+
+- [ ] Emit GA4 events named `JS Error` and `Unhandled Rejection` with event category `Error` on `sams-cactus-garden.fly.dev` (property `sams-cactus-garden`, GA4 property `515888778`). Register an event-scoped custom dimension `event_category` if the Data API rejects `customEvent:event_category`. The 2026-10-26 21:08 CT traffic-report collect stored this property's 7-day `clientErrors` series as `error` (GA4 report failed (InvalidArgument); other reports remain available.). That is not a measured zero. Coffee Explorer is the working reference from that same collect: status `available`, 14 rows, host `mycoffeeexplorer.com`. Done when a later collect shows `errorDaily.status` `available` for this property. A complete empty series counts as a measured zero. `InvalidArgument` stays a gap. Do not copy Coffee route recovery, 404s, or per-day error labels. No application code was changed when this note was added. <!-- client-error-events-20261026 -->
+
 ## Completed
 
 - [x] 2026-08-26: source `1862f16219b699717ed48f682a31514b7adf255a` adds exactly one saved follow-up-cohort Google verification META in the served closed head in `index.html`, preserving `G-9W5MQJLGRD` and all game content. `node scripts/check-instrumentation.mjs`, the exact private-META structural check, `docker build -t local/sams-cactus-garden-gsc:test .`, and `git diff --check` pass. Push-triggered run `33023242560` is green and deployed Fly v7/image `deployment-01M1067T5J0X28NCZTA2VXZ4BH` (digest `sha256:2f8b8b36f303ac7d8e56d182c6071b41447f4667b1eb9c62165540e13ba89d25`) with an exact source-SHA label. Fresh desktop/mobile checks returned HTTP 200, found one exact saved META in the closed head, observed the assigned gtag loader, changed the garden time control, showed no overflow, and recorded zero console/page/application-request/HTTP failures; screenshots passed visual review. One Google Analytics collection beacon per isolated context ended `net::ERR_ABORTED`; the loader itself was observed and no application request failed. No provider verification or Search Console add ran.
