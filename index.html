@@ -8,6 +8,14 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-9W5MQJLGRD');
+      if (window.location.hostname === 'sams-cactus-garden.fly.dev') {
+        window.addEventListener('error', function () {
+          gtag('event', 'JS Error', { event_category: 'Error', non_interaction: true });
+        });
+        window.addEventListener('unhandledrejection', function () {
+          gtag('event', 'Unhandled Rejection', { event_category: 'Error', non_interaction: true });
+        });
+      }
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
