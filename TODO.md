@@ -3,9 +3,7 @@
 
 ## GA4 client-error events
 
-December 1: added both error listeners to the canonical host. The Traffic Report December 1 collection returned an available seven-day series with zero rows before this release. It needs no custom dimension change. Verify the deployed listeners with analytics transport blocked, then close this item.
-
-- [ ] Emit GA4 events named `JS Error` and `Unhandled Rejection` with event category `Error` on `sams-cactus-garden.fly.dev` (property `sams-cactus-garden`, GA4 property `515888778`). Register an event-scoped custom dimension `event_category` if the Data API rejects `customEvent:event_category`. The 2026-10-26 21:08 CT traffic-report collect stored this property's 7-day `clientErrors` series as `error` (GA4 report failed (InvalidArgument); other reports remain available.). That is not a measured zero. Coffee Explorer is the working reference from that same collect: status `available`, 14 rows, host `mycoffeeexplorer.com`. Done when a later collect shows `errorDaily.status` `available` for this property. A complete empty series counts as a measured zero. `InvalidArgument` stays a gap. Do not copy Coffee route recovery, 404s, or per-day error labels. No application code was changed when this note was added. <!-- client-error-events-20261026 -->
+- [x] Both client-error events shipped in `163d1da`. The December 1 Traffic Report collection for November 23–29 returned `errorDaily.status=available` and zero rows. The report predates the release. Fly Deploy passed, and the live HTML matched that commit byte for byte. Desktop and mobile browser checks triggered each listener with analytics transmission blocked and saw the expected event name and Error category. Natural event volume after release is unknown. <!-- client-error-events-20261026 -->
 
 ## Completed
 
